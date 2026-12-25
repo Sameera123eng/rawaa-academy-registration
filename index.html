@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أكاديمية رواء — بوابة التسجيل</title>
+<meta name="description" content="أكاديمية رواء لتحفيظ القرآن الكريم عن بُعد — التسجيل في حلقات الأطفال والنساء والمعلمات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="bg3d" aria-hidden="true">
+  <div class="bg-layer layer-geo far"></div>
+  <div class="bg-layer layer-geo near"></div>
+  <div class="bg-glow glow-a"></div>
+  <div class="bg-glow glow-b"></div>
+  <canvas id="particles"></canvas>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true">۞</span>
+    <span>أكاديمية رواء</span>
+  </a>
+  <nav class="topnav" aria-label="أقسام الموقع">
+    <a href="#tracks">المسارات</a>
+    <a href="#register">التسجيل</a>
+    <a href="#status">متابعة الطلب</a>
+    <a href="#faq">الأسئلة الشائعة</a>
+    <button id="adminOpenBtn" class="btn btn-ghost" type="button">دخول الإدارة</button>
+  </nav>
+</header>
+
+<div id="setupBanner" class="setup-banner" hidden>
+  <strong>الموقع بانتظار ربط قاعدة البيانات.</strong>
+  <span>على المشرفة إكمال خطوات الإعداد في ملف README (إنشاء مشروع Supabase وتشغيل schema.sql وملء config.js) قبل استقبال طلبات التسجيل.</span>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy reveal">
+      <p class="eyebrow">أكاديمية تحفيظ القرآن الكريم عن بُعد</p>
+      <h1>أكاديمية رواء</h1>
+      <p class="hero-lead">حلقات حفظ ومراجعة وتجويد للأطفال والنساء والمعلمات، بمتابعة فردية ومقاعد محدودة في كل حلقة. سجّلي طلبك واحصلي على رمز متابعة فوري.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#register">سجّلي الآن</a>
+        <a class="btn btn-outline" href="#status">متابعة حالة الطلب</a>
+      </div>
+      <p class="hero-note">التسجيل لا يعني القبول النهائي؛ تراجع الإدارة الطلبات حسب المقاعد المتوفرة وتتواصل عبر واتساب.</p>
+    </div>
+    <div class="hero-art reveal" aria-hidden="true">
+      <div class="arch">
+        <div class="lantern" id="lantern">
+          <div class="lantern-top"></div>
+          <div class="lantern-body"><span class="flame"></span></div>
+          <div class="lantern-base"></div>
+        </div>
+        <div class="arch-ring"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tracks" class="section">
+    <h2 class="section-title reveal">المسارات والحلقات</h2>
+    <p class="section-sub reveal">اختاري المسار المناسب، والمقاعد المتبقية تظهر من قاعدة البيانات مباشرة عند ربط الموقع.</p>
+    <div class="tracks">
+      <article class="track-card tilt reveal" data-track="children">
+        <h3>مسار الأطفال</h3>
+        <p>تأسيس في النطق والحفظ بجرعات قصيرة ممتعة ومتابعة مع ولي الأمر.</p>
+        <ul class="circle-list" data-circles="children"></ul>
+        <button class="btn btn-small" type="button" data-choose-track="children">التسجيل في هذا المسار</button>
+      </article>
+      <article class="track-card tilt reveal" data-track="women">
+        <h3>مسار النساء</h3>
+        <p>حفظ جديد ومراجعة وتثبيت بأوقات صباحية ومسائية تناسب انشغالك.</p>
+        <ul class="circle-list" data-circles="women"></ul>
+        <button class="btn btn-small" type="button" data-choose-track="women">التسجيل في هذا المسار</button>
+      </article>
+      <article class="track-card tilt reveal" data-track="teachers">
+        <h3>مسار المعلمات</h3>
+        <p>إعداد وتأهيل معلمات التحفيظ في التجويد وإدارة الحلقات عن بُعد.</p>
+        <ul class="circle-list" data-circles="teachers"></ul>
+        <button class="btn btn-small" type="button" data-choose-track="teachers">التسجيل في هذا المسار</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="register" class="section">
+    <h2 class="section-title reveal">نموذج التسجيل</h2>
+    <p class="section-sub reveal">املئي البيانات بدقة؛ رقم الواتساب هو وسيلة التواصل ومتابعة الطلب.</p>
+    <form id="registerForm" class="panel reveal" novalidate>
+      <div class="grid">
+        <label>اسم الطالبة الكامل *
+          <input name="studentName" type="text" autocomplete="name" required>
+          <small class="err" data-err="studentName"></small>
+        </label>
+        <label>اسم ولي الأمر <span class="hint">(للأطفال)</span>
+          <input name="guardianName" type="text">
+          <small class="err" data-err="guardianName"></small>
+        </label>
+        <label>رقم واتساب بصيغة دولية *
+          <input name="whatsapp" type="tel" dir="ltr" placeholder="+9677xxxxxxxx" autocomplete="tel" required>
+          <small class="err" data-err="whatsapp"></small>
+        </label>
+        <label>العمر *
+          <input name="age" type="number" min="4" max="90" inputmode="numeric" required>
+          <small class="err" data-err="age"></small>
+        </label>
+        <label>المسار *
+          <select name="track" required>
+            <option value="">اختاري المسار…</option>
+            <option value="children">الأطفال</option>
+            <option value="women">النساء</option>
+            <option value="teachers">المعلمات</option>
+                      </select>
+          <small class="err" data-err="track"></small>
+        </label>
+        <label>الحلقة المفضلة <span class="hint">(اختياري)</span>
+          <select name="preferredCircle"><option value="">بدون تفضيل</option></select>
+        </label>
+        <label>مستوى الحفظ الحالي *
+          <select name="level" required>
+            <option value="">اختاري المستوى…</option>
+            <option value="beginner">مبتدئة — لم أحفظ بعد</option>
+            <option value="some">حفظت أجزاء قليلة</option>
+            <option value="intermediate">حفظت عدة أجزاء</option>
+            <option value="advanced">قاربت الختم</option>
+            <option value="hafizah">خاتمة — أريد المراجعة والتثبيت</option>
+          </select>
+          <small class="err" data-err="level"></small>
+        </label>
+        <label>الوقت المفضل *
+          <select name="preferredTime" required>
+            <option value="">اختاري الوقت…</option>
+            <option value="morning">صباحاً</option>
+            <option value="afternoon">عصراً</option>
+            <option value="evening">مساءً</option>
+            <option value="flexible">مرن — أي وقت</option>
+          </select>
+          <small class="err" data-err="preferredTime"></small>
+        </label>
+        <label class="wide">ملاحظات <span class="hint">(اختياري)</span>
+          <textarea name="notes" rows="3" maxlength="1000" placeholder="أي شيء تريدين إخبارنا به: مقدار الحفظ، أوقات لا تناسبك…"></textarea>
+          <small class="err" data-err="notes"></small>
+        </label>
+        <label class="wide consent">
+          <input name="consent" type="checkbox">
+          <span>أوافق على تواصل الأكاديمية معي عبر واتساب بخصوص هذا الطلب. *</span>
+          <small class="err" data-err="consent"></small>
+        </label>
+      </div>
+      <p id="registerError" class="form-error" role="alert" hidden></p>
+      <button id="registerSubmit" class="btn btn-gold btn-wide" type="submit">إرسال طلب التسجيل</button>
+    </form>
+    <div id="registerSuccess" class="panel success-panel" hidden>
+      <h3>تم استلام طلبك بنجاح</h3>
+      <p>رمز التسجيل الخاص بك:</p>
+      <p class="big-code" id="successCode" dir="ltr"></p>
+      <p>احفظي هذا الرمز؛ ستحتاجينه مع آخر 4 أرقام من رقم واتسابك لمتابعة حالة الطلب. ستراجع الإدارة طلبك وتتواصل معك عند القبول أو عند توفر مقعد.</p>
+      <button class="btn btn-outline" type="button" id="copyCodeBtn">نسخ الرمز</button>
+      <a class="btn btn-gold" href="#status">متابعة حالة الطلب</a>
+    </div>
+  </section>
+
+  <section id="status" class="section">
+    <h2 class="section-title reveal">متابعة حالة الطلب</h2>
+    <p class="section-sub reveal">أدخلي رمز التسجيل وآخر 4 أرقام من رقم الواتساب المسجل.</p>
+    <form id="statusForm" class="panel reveal" novalidate>
+      <div class="grid">
+        <label>رمز التسجيل *
+          <input name="code" type="text" dir="ltr" placeholder="RW-XXXXXX" autocomplete="off" required>
+          <small class="err" data-err="code"></small>
+        </label>
+        <label>آخر 4 أرقام من الواتساب *
+          <input name="last4" type="text" dir="ltr" inputmode="numeric" maxlength="4" placeholder="1234" required>
+          <small class="err" data-err="last4"></small>
+        </label>
+      </div>
+      <p id="statusError" class="form-error" role="alert" hidden></p>
+      <button class="btn btn-gold btn-wide" type="submit">عرض حالة الطلب</button>
+    </form>
+    <div id="statusResult" class="panel" hidden></div>
+  </section>
+
+  <section id="faq" class="section">
+    <h2 class="section-title reveal">الأسئلة الشائعة</h2>
+    <div class="faq reveal">
+      <details><summary>هل التسجيل يعني القبول مباشرة؟</summary>
+        <p>لا؛ التسجيل يرسل طلبك للإدارة، والقبول يعتمد على المقاعد المتوفرة في الحلقة المناسبة لمستواك ووقتك. تابعي حالة طلبك بالرمز الذي يظهر لك بعد الإرسال.</p></details>
+      <details><summary>كيف أعرف أنني قُبلت؟</summary>
+        <p>تتغير حالة طلبك في صفحة المتابعة إلى «مقبولة» وتظهر بطاقة قبول بباركود QR، وتتواصل معك الإدارة عبر واتساب بتفاصيل الحلقة والموعد.</p></details>
+      <details><summary>ماذا لو كانت الحلقة ممتلئة؟</summary>
+        <p>يوضع طلبك في قائمة الانتظار، وعند توفر مقعد تتواصل معك الإدارة. لا تحتاجين إعادة التسجيل.</p></details>
+      <details><summary>هل بياناتي آمنة؟</summary>
+        <p>طلبات التسجيل لا تظهر للعامة؛ لا يطلع عليها إلا إدارة الأكاديمية، ومتابعة الحالة تتطلب رمزك وآخر أرقام رقمك معاً.</p></details>
+      <details><summary>نسيت رمز التسجيل، ماذا أفعل؟</summary>
+        <p>تواصلي مع إدارة الأكاديمية عبر واتساب من نفس الرقم المسجل، وسيتم التحقق من هويتك وتزويدك بالرمز.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>أكاديمية رواء لتحفيظ القرآن الكريم عن بُعد</p>
+  <p class="footer-sub">﴿فِي بُيُوتٍ أَذِنَ اللَّهُ أَن تُرْفَعَ وَيُذْكَرَ فِيهَا اسْمُهُ﴾</p>
+</footer>
+
+<!-- لوحة الإدارة -->
+<section id="adminPanel" class="admin" hidden aria-label="لوحة الإدارة">
+  <div class="admin-head">
+    <h2>لوحة إدارة أكاديمية رواء</h2>
+    <div>
+      <span id="adminEmail" class="hint"></span>
+      <button id="adminCloseBtn" class="btn btn-ghost" type="button">إغلاق</button>
+      <button id="adminLogoutBtn" class="btn btn-ghost" type="button" hidden>تسجيل الخروج</button>
+    </div>
+  </div>
+
+  <form id="adminLoginForm" class="panel admin-login" novalidate>
+    <h3>دخول المشرفة</h3>
+    <label>البريد الإلكتروني
+      <input name="email" type="email" dir="ltr" autocomplete="username" required>
+    </label>
+    <label>كلمة المرور
+      <input name="password" type="password" dir="ltr" autocomplete="current-password" required>
+    </label>
+    <p id="adminLoginError" class="form-error" role="alert" hidden></p>
+    <button class="btn btn-gold btn-wide" type="submit">تسجيل الدخول</button>
+  </form>
+
+  <div id="adminDashboard" hidden>
+    <div class="stats" id="adminStats"></div>
+    <div class="admin-tools panel">
+      <label>بحث
+        <input id="adminSearch" type="search" placeholder="الاسم أو الرمز أو رقم الواتساب…">
+      </label>
+      <label>الحالة
+        <select id="adminStatusFilter">
+          <option value="">كل الحالات</option>
+          <option value="pending">قيد المراجعة</option>
+          <option value="accepted">مقبولة</option>
+          <option value="waitlist">قائمة انتظار</option>
+          <option value="rejected">مرفوضة</option>
+        </select>
+      </label>
+      <label>المسار
+        <select id="adminTrackFilter">
+          <option value="">كل المسارات</option>
+          <option value="children">الأطفال</option>
+          <option value="women">النساء</option>
+          <option value="teachers">المعلمات</option>
+                  </select>
+      </label>
+      <button id="exportCsvBtn" class="btn btn-outline" type="button">تصدير CSV</button>
+      <button id="refreshAdminBtn" class="btn btn-outline" type="button">تحديث</button>
+    </div>
+    <p id="adminError" class="form-error" role="alert" hidden></p>
+    <div class="table-wrap panel">
+      <table class="admin-table">
+        <thead><tr>
+          <th>الرمز</th><th>الطالبة</th><th>المسار</th><th>العمر</th>
+          <th>الواتساب</th><th>الحالة</th><th>تاريخ الطلب</th><th></th>
+        </tr></thead>
+        <tbody id="adminRows"></tbody>
+      </table>
+      <p id="adminEmpty" class="hint" hidden>لا توجد طلبات مطابقة.</p>
+    </div>
+
+    <h3 class="admin-subtitle">إدارة الحلقات والمقاعد</h3>
+    <div id="circlesAdmin" class="circles-admin"></div>
+  </div>
+</section>
+
+<div id="detailModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="modal-card panel">
+    <button id="detailCloseBtn" class="modal-close" type="button" aria-label="إغلاق">×</button>
+    <h3 id="detailTitle">تفاصيل الطلب</h3>
+    <div id="detailBody"></div>
+    <label>الحلقة المعيّنة
+      <select id="detailCircle"></select>
+    </label>
+    <label>سبب القرار <span class="hint">(يظهر للطالبة عند الرفض)</span>
+      <textarea id="detailReason" rows="2" maxlength="500"></textarea>
+    </label>
+    <p id="detailError" class="form-error" role="alert" hidden></p>
+    <div class="decision-row">
+      <button class="btn btn-accept" type="button" data-decision="accepted">قبول</button>
+      <button class="btn btn-wait" type="button" data-decision="waitlist">قائمة انتظار</button>
+      <button class="btn btn-reject" type="button" data-decision="rejected">رفض</button>
+      <a id="detailWhatsapp" class="btn btn-outline" target="_blank" rel="noopener">واتساب الطالبة</a>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="config.js"></script>
+<script src="assets/validation.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
